@@ -1,0 +1,12 @@
+{
+    "model": "GCN",
+    "task": "Node-level attack-chain classification",
+    "epochs": 200,
+    "learning_rate": 0.01,
+    "nodes": 29,
+    "edges": 36,
+    "accuracy": 0.4444444444444444,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1_score": 0.0
+}

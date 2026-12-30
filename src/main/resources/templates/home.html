@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SENTINEL | Security Intelligence Platform</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+
+            --bg: #071018;
+            --bg-light: #0b1722;
+            --panel: #0e1d2a;
+
+            --border: #1b3447;
+
+            --cyan: #00d4ff;
+            --cyan-dark: #009fc0;
+
+            --text: #eef8ff;
+            --muted: #8ba8bd;
+
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+
+            font-family: "Inter", sans-serif;
+
+            background: var(--bg);
+
+            color: var(--text);
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            height: 74px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            border-bottom: 1px solid var(--border);
+
+            background: rgba(7,16,24,0.92);
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+            backdrop-filter: blur(12px);
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-weight: 800;
+
+            font-size: 21px;
+
+            letter-spacing: 2px;
+
+            color: white;
+        }
+
+
+        .logo-mark {
+
+            width: 31px;
+
+            height: 31px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border: 2px solid var(--cyan);
+
+            color: var(--cyan);
+
+            font-size: 15px;
+
+            font-weight: 800;
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 34px;
+        }
+
+
+        .nav-links a {
+
+            text-decoration: none;
+
+            color: #a8bfd0;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            transition: 0.2s;
+        }
+
+
+        .nav-links a:hover {
+
+            color: var(--cyan);
+        }
+
+
+        .nav-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        .login-btn {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            padding: 9px 17px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 5px;
+        }
+
+
+        .login-btn:hover {
+
+            border-color: var(--cyan);
+        }
+
+
+        .start-btn {
+
+            text-decoration: none;
+
+            color: #031017;
+
+            background: var(--cyan);
+
+            padding: 10px 18px;
+
+            border-radius: 5px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            transition: 0.2s;
+        }
+
+
+        .start-btn:hover {
+
+            background: #57e2ff;
+
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+
+            min-height: 690px;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            align-items: center;
+
+            gap: 70px;
+
+            padding: 80px 7%;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .hero::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 600px;
+
+            height: 600px;
+
+            background: rgba(0,212,255,0.07);
+
+            border-radius: 50%;
+
+            filter: blur(100px);
+
+            top: -250px;
+
+            right: -150px;
+        }
+
+
+        .eyebrow {
+
+            color: var(--cyan);
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .hero h1 {
+
+            font-size: clamp(42px, 5vw, 70px);
+
+            line-height: 1.05;
+
+            letter-spacing: -2px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .hero h1 span {
+
+            color: var(--cyan);
+        }
+
+
+        .hero-description {
+
+            max-width: 610px;
+
+            color: var(--muted);
+
+            font-size: 17px;
+
+            line-height: 1.8;
+
+            margin-bottom: 35px;
+        }
+
+
+        .hero-buttons {
+
+            display: flex;
+
+            gap: 14px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .primary-btn {
+
+            background: var(--cyan);
+
+            color: #031017;
+
+            text-decoration: none;
+
+            padding: 14px 25px;
+
+            border-radius: 5px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+        }
+
+
+        .secondary-btn {
+
+            border: 1px solid var(--border);
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 13px 24px;
+
+            border-radius: 5px;
+
+            font-size: 14px;
+        }
+
+
+        .secondary-btn:hover {
+
+            border-color: var(--cyan);
+
+            color: var(--cyan);
+        }
+
+
+        /* =========================
+           DASHBOARD PREVIEW
+        ========================= */
+
+        .dashboard-preview {
+
+            background: #09151f;
+
+            border: 1px solid #203b50;
+
+            border-radius: 9px;
+
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+
+            overflow: hidden;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .preview-header {
+
+            height: 48px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 16px;
+
+            border-bottom: 1px solid var(--border);
+
+            background: #0c1a26;
+        }
+
+
+        .preview-title {
+
+            font-size: 11px;
+
+            color: #b8d0df;
+
+            font-weight: 600;
+
+            letter-spacing: 1px;
+        }
+
+
+        .status {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            color: #54df8c;
+
+            font-size: 10px;
+        }
+
+
+        .status-dot {
+
+            width: 7px;
+
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #54df8c;
+
+            box-shadow: 0 0 10px #54df8c;
+        }
+
+
+        .preview-body {
+
+            padding: 18px;
+        }
+
+
+        .mini-cards {
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 9px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .mini-card {
+
+            padding: 12px;
+
+            background: #0d1c28;
+
+            border: 1px solid #1a3244;
+
+            border-radius: 5px;
+        }
+
+
+        .mini-card small {
+
+            display: block;
+
+            color: #64849a;
+
+            font-size: 8px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .mini-card strong {
+
+            font-family: monospace;
+
+            font-size: 17px;
+
+            color: #e9f8ff;
+        }
+
+
+        .preview-grid {
+
+            display: grid;
+
+            grid-template-columns: 1.4fr 1fr;
+
+            gap: 12px;
+        }
+
+
+        .chart-box,
+        .alert-box {
+
+            min-height: 190px;
+
+            background: #0b1924;
+
+            border: 1px solid #1a3244;
+
+            border-radius: 5px;
+
+            padding: 14px;
+        }
+
+
+        .box-title {
+
+            color: #8eabbf;
+
+            font-size: 10px;
+
+            margin-bottom: 15px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+
+        .chart {
+
+            height: 125px;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            gap: 7px;
+
+            border-bottom: 1px solid #1d3546;
+
+        }
+
+
+        .bar {
+
+            flex: 1;
+
+            background: linear-gradient(
+                    to top,
+                    #007c99,
+                    #00d4ff
+            );
+
+            opacity: 0.8;
+
+            border-radius: 2px 2px 0 0;
+        }
+
+
+        .alert {
+
+            padding: 9px 0;
+
+            border-bottom: 1px solid #183041;
+
+            font-size: 9px;
+        }
+
+
+        .alert:last-child {
+
+            border-bottom: none;
+        }
+
+
+        .alert-name {
+
+            color: #dceef8;
+
+            margin-bottom: 3px;
+        }
+
+
+        .alert-meta {
+
+            color: #66869b;
+
+            font-family: monospace;
+        }
+
+
+        /* =========================
+           TRUST BAR
+        ========================= */
+
+        .trust-bar {
+
+            border-top: 1px solid var(--border);
+
+            border-bottom: 1px solid var(--border);
+
+            padding: 25px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 30px;
+
+            color: #5f8095;
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+        }
+
+
+        /* =========================
+           PLATFORM
+        ========================= */
+
+        .section {
+
+            padding: 100px 7%;
+        }
+
+
+        .section-heading {
+
+            max-width: 700px;
+
+            margin-bottom: 55px;
+        }
+
+
+        .section-label {
+
+            color: var(--cyan);
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 13px;
+        }
+
+
+        .section-heading h2 {
+
+            font-size: 38px;
+
+            line-height: 1.15;
+
+            margin-bottom: 16px;
+        }
+
+
+        .section-heading p {
+
+            color: var(--muted);
+
+            font-size: 15px;
+        }
+
+
+        .feature-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+
+        .feature {
+
+            padding: 30px;
+
+            background: var(--panel);
+
+            border: 1px solid var(--border);
+
+            border-radius: 7px;
+
+            transition: 0.25s;
+        }
+
+
+        .feature:hover {
+
+            transform: translateY(-5px);
+
+            border-color: #28627c;
+        }
+
+
+        .feature-number {
+
+            color: var(--cyan);
+
+            font-family: monospace;
+
+            font-size: 12px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .feature h3 {
+
+            font-size: 20px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .feature p {
+
+            color: var(--muted);
+
+            font-size: 14px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           WORKFLOW
+        ========================= */
+
+        .workflow {
+
+            background: #091620;
+
+            border-top: 1px solid var(--border);
+
+            border-bottom: 1px solid var(--border);
+        }
+
+
+        .workflow-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 0;
+        }
+
+
+        .workflow-step {
+
+            padding: 35px;
+
+            border-right: 1px solid var(--border);
+
+            position: relative;
+        }
+
+
+        .workflow-step:last-child {
+
+            border-right: none;
+        }
+
+
+        .step-number {
+
+            font-family: monospace;
+
+            color: var(--cyan);
+
+            font-size: 12px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .workflow-step h3 {
+
+            margin-bottom: 10px;
+
+            font-size: 18px;
+        }
+
+
+        .workflow-step p {
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           CTA
+        ========================= */
+
+        .cta {
+
+            padding: 110px 7%;
+
+            text-align: center;
+        }
+
+
+        .cta h2 {
+
+            font-size: 42px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .cta p {
+
+            color: var(--muted);
+
+            max-width: 600px;
+
+            margin: 0 auto 30px;
+
+            font-size: 15px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            border-top: 1px solid var(--border);
+
+            padding: 30px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            color: #59778b;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+
+                grid-template-columns: 1fr;
+
+                padding-top: 60px;
+            }
+
+            .dashboard-preview {
+                max-width: 700px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .workflow-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .workflow-step:nth-child(2) {
+                border-right: none;
+            }
+
+            .workflow-step:nth-child(-n+2) {
+                border-bottom: 1px solid var(--border);
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .nav-actions .login-btn {
+                display: none;
+            }
+
+            .hero {
+                padding: 55px 20px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .mini-cards {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .preview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow-step {
+                border-right: none;
+
+                border-bottom: 1px solid var(--border);
+            }
+
+            .section {
+                padding: 70px 20px;
+            }
+
+            .trust-bar {
+                flex-wrap: wrap;
+
+                padding: 20px;
+            }
+
+            footer {
+                padding: 25px 20px;
+
+                flex-direction: column;
+
+                gap: 10px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+    <a href="/"
+       class="logo"
+       style="text-decoration:none;">
+
+        <div class="logo-mark">
+            S
+        </div>
+
+        SENTINEL
+
+    </a>
+
+
+    <nav class="nav-links">
+
+        <a href="#platform">
+            Platform
+        </a>
+
+        <a href="#solutions">
+            Solutions
+        </a>
+
+        <a href="#security">
+            Security
+        </a>
+
+        <a href="#workflow">
+            How It Works
+        </a>
+
+    </nav>
+
+
+    <div class="nav-actions">
+
+        <a href="/login"
+           class="login-btn">
+
+            Login
+
+        </a>
+
+
+        <a href="/signup"
+           class="start-btn">
+
+            Get Started
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+
+    <div>
+
+        <div class="eyebrow">
+
+            SECURITY INTELLIGENCE PLATFORM
+
+        </div>
+
+
+        <h1>
+
+            Detect threats
+            <br>
+
+            <span>before they escalate.</span>
+
+        </h1>
+
+
+        <p class="hero-description">
+
+            SENTINEL is an intelligent SIEM platform that
+            brings logs, alerts, threat intelligence and
+            security analytics together in one unified
+            security operations workspace.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <a href="/signup"
+               class="primary-btn">
+
+                Start Monitoring →
+
+            </a>
+
+
+            <a href="#platform"
+               class="secondary-btn">
+
+                Explore Platform
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD PREVIEW -->
+
+    <div class="dashboard-preview">
+
+
+        <div class="preview-header">
+
+            <div class="preview-title">
+
+                SENTINEL / SECURITY OPERATIONS
+
+            </div>
+
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                SYSTEM OPERATIONAL
+
+            </div>
+
+        </div>
+
+
+        <div class="preview-body">
+
+
+            <div class="mini-cards">
+
+                <div class="mini-card">
+
+                    <small>
+                        EVENTS
+                    </small>
+
+                    <strong>
+                        12.8K
+                    </strong>
+
+                </div>
+
+
+                <div class="mini-card">
+
+                    <small>
+                        ALERTS
+                    </small>
+
+                    <strong>
+                        248
+                    </strong>
+
+                </div>
+
+
+                <div class="mini-card">
+
+                    <small>
+                        OPEN
+                    </small>
+
+                    <strong>
+                        42
+                    </strong>
+
+                </div>
+
+
+                <div class="mini-card">
+
+                    <small>
+                        CRITICAL
+                    </small>
+
+                    <strong>
+                        07
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="preview-grid">
+
+
+                <div class="chart-box">
+
+                    <div class="box-title">
+
+                        Threat Activity
+
+                    </div>
+
+
+                    <div class="chart">
+
+                        <div class="bar"
+                             style="height:35%">
+                        </div>
+
+                        <div class="bar"
+                             style="height:50%">
+                        </div>
+
+                        <div class="bar"
+                             style="height:42%">
+                        </div>
+
+                        <div class="bar"
+                             style="height:70%">
+                        </div>
+
+                        <div class="bar"
+                             style="height:55%">
+                        </div>
+
+                        <div class="bar"
+                             style="height:82%">
+                        </div>
+
+                        <div class="bar"
+                             style="height:64%">
+                        </div>
+
+                        <div class="bar"
+                             style="height:92%">
+                        </div>
+
+                        <div class="bar"
+                             style="height:72%">
+                        </div>
+
+                        <div class="bar"
+                             style="height:48%">
+                        </div>
+
+                        <div class="bar"
+                             style="height:76%">
+                        </div>
+
+                        <div class="bar"
+                             style="height:88%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="alert-box">
+
+                    <div class="box-title">
+
+                        Recent Alerts
+
+                    </div>
+
+
+                    <div class="alert">
+
+                        <div class="alert-name">
+
+                            BRUTE_FORCE
+
+                        </div>
+
+                        <div class="alert-meta">
+
+                            192.168.1.45
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="alert">
+
+                        <div class="alert-name">
+
+                            SUSPICIOUS_IP
+
+                        </div>
+
+                        <div class="alert-meta">
+
+                            45.83.21.17
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="alert">
+
+                        <div class="alert-name">
+
+                            PORT_SCAN
+
+                        </div>
+
+                        <div class="alert-meta">
+
+                            10.20.4.82
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="alert">
+
+                        <div class="alert-name">
+
+                            UNAUTHORIZED_ACCESS
+
+                        </div>
+
+                        <div class="alert-meta">
+
+                            172.16.0.19
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TRUST BAR
+========================= -->
+
+<div class="trust-bar">
+
+    <span>
+        Real-Time Monitoring
+    </span>
+
+    <span>
+        AI-Enhanced Detection
+    </span>
+
+    <span>
+        Centralized Logging
+    </span>
+
+    <span>
+        Security Analytics
+    </span>
+
+</div>
+
+
+<!-- =========================
+     PLATFORM
+========================= -->
+
+<section class="section"
+         id="platform">
+
+
+    <div class="section-heading">
+
+        <div class="section-label">
+
+            THE SENTINEL PLATFORM
+
+        </div>
+
+
+        <h2>
+
+            One platform for
+            modern security operations.
+
+        </h2>
+
+
+        <p>
+
+            Collect security data, detect suspicious
+            activity, investigate threats and respond
+            faster from one centralized workspace.
+
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+
+        <div class="feature">
+
+            <div class="feature-number">
+                01 / LOG INGESTION
+            </div>
+
+            <h3>
+                Centralize Your Logs
+            </h3>
+
+            <p>
+
+                Bring security events and application
+                logs into a centralized monitoring
+                environment for continuous visibility.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-number">
+                02 / THREAT DETECTION
+            </div>
+
+            <h3>
+                Detect Suspicious Activity
+            </h3>
+
+            <p>
+
+                Identify brute-force attacks,
+                suspicious IPs, port scans and
+                unauthorized access attempts.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-number">
+                03 / AI SECURITY
+            </div>
+
+            <h3>
+                AI-Enhanced Analysis
+            </h3>
+
+            <p>
+
+                Use intelligent analytics to identify
+                patterns and prioritize potentially
+                dangerous security events.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-number">
+                04 / ALERT MANAGEMENT
+            </div>
+
+            <h3>
+                Investigate Alerts
+            </h3>
+
+            <p>
+
+                Search, filter, investigate and resolve
+                security alerts from a single interface.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-number">
+                05 / THREAT INTEL
+            </div>
+
+            <h3>
+                Enrich Threat Context
+            </h3>
+
+            <p>
+
+                Connect suspicious indicators with
+                threat intelligence to understand
+                potential security risks.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-number">
+                06 / SECURITY REPORTS
+            </div>
+
+            <h3>
+                Measure Security
+            </h3>
+
+            <p>
+
+                Turn security events into useful
+                reports and operational insights
+                for your security team.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     WORKFLOW
+========================= -->
+
+<section class="section workflow"
+         id="workflow">
+
+
+    <div class="section-heading">
+
+        <div class="section-label">
+
+            SECURITY OPERATIONS
+
+        </div>
+
+
+        <h2>
+
+            From event to response.
+
+        </h2>
+
+
+        <p>
+
+            SENTINEL connects the complete security
+            monitoring workflow.
+
+        </p>
+
+    </div>
+
+
+    <div class="workflow-grid">
+
+
+        <div class="workflow-step">
+
+            <div class="step-number">
+                01
+            </div>
+
+            <h3>
+                Collect
+            </h3>
+
+            <p>
+
+                Security logs and events are collected
+                from connected systems.
+
+            </p>
+
+        </div>
+
+
+        <div class="workflow-step">
+
+            <div class="step-number">
+                02
+            </div>
+
+            <h3>
+                Detect
+            </h3>
+
+            <p>
+
+                Detection rules and analytics identify
+                suspicious behavior.
+
+            </p>
+
+        </div>
+
+
+        <div class="workflow-step">
+
+            <div class="step-number">
+                03
+            </div>
+
+            <h3>
+                Investigate
+            </h3>
+
+            <p>
+
+                Analysts investigate alerts using
+                security context and event data.
+
+            </p>
+
+        </div>
+
+
+        <div class="workflow-step">
+
+            <div class="step-number">
+                04
+            </div>
+
+            <h3>
+                Respond
+            </h3>
+
+            <p>
+
+                Teams prioritize and resolve security
+                incidents efficiently.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CTA
+========================= -->
+
+<section class="cta"
+         id="solutions">
+
+
+    <div class="section-label">
+
+        START WITH SENTINEL
+
+    </div>
+
+
+    <h2>
+
+        Build a smarter security operation.
+
+    </h2>
+
+
+    <p>
+
+        Create your SENTINEL workspace and bring
+        your security monitoring, detection and
+        investigation workflow together.
+
+    </p>
+
+
+    <a href="/signup"
+       class="primary-btn">
+
+        Create Your Workspace →
+
+    </a>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div>
+
+        © 2026 SENTINEL Security Platform
+
+    </div>
+
+
+    <div>
+
+        Security Intelligence • SIEM • SOC
+
+    </div>
+
+</footer>
+
+
+</body>
+
+</html>

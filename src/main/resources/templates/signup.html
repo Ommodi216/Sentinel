@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SENTINEL - Signup</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: #080e14;
+            color: #e8f4fd;
+
+            font-family: Arial, sans-serif;
+        }
+
+        .signup-container {
+            width: 420px;
+            padding: 35px;
+
+            background: #0d1620;
+
+            border: 1px solid #1a2d40;
+            border-radius: 12px;
+
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo h1 {
+            margin: 0;
+            color: #00d4ff;
+            letter-spacing: 3px;
+        }
+
+        .logo p {
+            color: #7ca0be;
+            font-size: 13px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #7ca0be;
+            font-size: 13px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+
+            background: #0a1520;
+            color: #e8f4fd;
+
+            border: 1px solid #1a2d40;
+            border-radius: 6px;
+
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #00d4ff;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+
+            border: none;
+            border-radius: 6px;
+
+            background: #00d4ff;
+            color: #061018;
+
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .login-link {
+            margin-top: 20px;
+            text-align: center;
+            color: #7ca0be;
+            font-size: 13px;
+        }
+
+        .login-link a {
+            color: #00d4ff;
+            text-decoration: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="signup-container">
+
+    <div class="logo">
+
+        <h1>SENTINEL</h1>
+
+        <p>Create your security analyst account</p>
+
+    </div>
+
+    <form id="signupForm">
+
+        <div class="form-group">
+
+            <label>Full Name</label>
+
+            <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter full name"
+                    required
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Email</label>
+
+            <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter email"
+                    required
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Username</label>
+
+            <input
+                    type="text"
+                    id="username"
+                    placeholder="Create username"
+                    required
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Password</label>
+
+            <input
+                    type="password"
+                    id="password"
+                    placeholder="Create password"
+                    required
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Confirm Password</label>
+
+            <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm password"
+                    required
+            >
+
+        </div>
+
+        <button type="submit">
+            CREATE ACCOUNT
+        </button>
+
+    </form>
+
+    <div id="message"
+         class="message">
+    </div>
+
+    <div class="login-link">
+
+        Already have an account?
+
+        <a href="/login">
+            Login
+        </a>
+
+    </div>
+
+</div>
+
+<script src="/signup.js"></script>
+
+</body>
+
+</html>

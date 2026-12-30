@@ -1,0 +1,20 @@
+{
+    "input_size": 10,
+    "epochs": 50,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "anomaly_threshold": 0.56848371,
+    "normal_training_samples": 3004,
+    "feature_columns": [
+        "failed_attempts",
+        "successful_attempts",
+        "request_count",
+        "response_size",
+        "source_port",
+        "destination_port",
+        "protocol",
+        "suspicious",
+        "unauthorized",
+        "risk_score"
+    ]
+}

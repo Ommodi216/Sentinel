@@ -1,0 +1,3091 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SIEM Platform</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <link
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+            rel="stylesheet"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ========================================================= -->
+    <!-- SIDEBAR -->
+    <!-- ========================================================= -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="logo-icon">
+
+                <svg width="30"
+                     height="30"
+                     viewBox="0 0 24 24"
+                     fill="none">
+
+                    <polygon
+                            points="12,2 22,8 22,16 12,22 2,16 2,8"
+                            stroke="#00d4ff"
+                            stroke-width="1.5"
+                            fill="none"
+                    />
+
+                    <polygon
+                            points="12,6 18,10 18,14 12,18 6,14 6,10"
+                            fill="rgba(0,212,255,0.15)"
+                            stroke="#00d4ff"
+                            stroke-width="1"
+                    />
+
+                    <circle
+                            cx="12"
+                            cy="12"
+                            r="2"
+                            fill="#00d4ff"
+                    />
+
+                </svg>
+
+            </div>
+
+            <div>
+
+                <div class="logo-title">
+                    SENTINEL
+                </div>
+
+                <div class="logo-sub">
+                    SIEM PLATFORM
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ===================================================== -->
+        <!-- NAVIGATION -->
+        <!-- ===================================================== -->
+
+        <nav class="sidebar-nav">
+
+            <button class="nav-item active"
+                    data-view="dashboard">
+
+                <span class="nav-icon">▦</span>
+
+                Dashboard
+
+            </button>
+
+
+            <button class="nav-item"
+                    data-view="events">
+
+                <span class="nav-icon">≡</span>
+
+                Event Log
+
+            </button>
+
+
+            <button class="nav-item"
+                    data-view="alerts">
+
+                <span class="nav-icon">⚠</span>
+
+                Alerts
+
+                <span
+                        class="nav-badge"
+                        id="alert-badge">
+                    0
+                </span>
+
+            </button>
+
+
+            <button class="nav-item"
+                    data-view="assets">
+
+                <span class="nav-icon">▣</span>
+
+                Assets
+
+            </button>
+
+
+            <button class="nav-item"
+                    data-view="threats">
+
+                <span class="nav-icon">◈</span>
+
+                Threat Intel
+
+            </button>
+
+
+            <button class="nav-item"
+                    data-view="reports">
+
+                <span class="nav-icon">▤</span>
+
+                Reports
+
+            </button>
+
+
+            <!-- ================================================= -->
+            <!-- ADMIN ONLY - USER MANAGEMENT -->
+            <!-- ================================================= -->
+
+            <button class="nav-item admin-only"
+                    data-view="users"
+                    id="usersNav">
+
+                <span class="nav-icon">♟</span>
+
+                Users
+
+            </button>
+
+            <!-- ================================================= -->
+            <!-- ADMIN ONLY - AUDIT LOGS -->
+            <!-- ================================================= -->
+
+            <button class="nav-item admin-only"
+                    data-view="audit"
+                    id="auditNav">
+
+                <span class="nav-icon">◫</span>
+
+                Audit Logs
+
+            </button>
+
+        </nav>
+
+
+        <!-- ===================================================== -->
+        <!-- SYSTEM STATUS -->
+        <!-- ===================================================== -->
+
+        <div class="sidebar-footer">
+
+            <div class="footer-label">
+                SYSTEM STATUS
+            </div>
+
+            <div class="status-row">
+
+                <span class="dot dot-green"></span>
+
+                Threat Feed
+
+            </div>
+
+            <div class="status-row">
+
+                <span class="dot dot-green"></span>
+
+                Log Ingestion
+
+            </div>
+
+            <div class="status-row">
+
+                <span class="dot dot-green"></span>
+
+                Correlation Engine
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ========================================================= -->
+    <!-- MAIN -->
+    <!-- ========================================================= -->
+
+    <main class="main">
+
+        <!-- ===================================================== -->
+        <!-- TOP BAR -->
+        <!-- ===================================================== -->
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="breadcrumb">
+
+                    SECURITY OPERATIONS
+
+                    <span>/</span>
+
+                    <strong id="current-view">
+                        DASHBOARD
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="live-status">
+
+                    <span class="live-dot"></span>
+
+                    LIVE
+
+                </div>
+
+
+                <div class="last-updated">
+
+                    Last update:
+
+                    <span id="lastUpdated">
+                        --
+                    </span>
+
+                </div>
+
+
+                <!-- USER INFO -->
+
+                <div class="user-info">
+
+                    <div class="user-avatar">
+
+                        <span id="userInitial">
+                            U
+                        </span>
+
+                    </div>
+
+
+                    <div class="user-details">
+
+                        <strong id="loggedUsername">
+                            User
+                        </strong>
+
+                        <span id="loggedRole">
+                            ANALYST
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOGOUT -->
+
+                <button
+                        id="logoutBtn"
+                        class="logout-btn">
+
+                    Logout
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ===================================================== -->
+        <!-- CONTENT -->
+        <!-- ===================================================== -->
+
+        <div class="content">
+
+
+            <!-- ================================================= -->
+            <!-- DASHBOARD VIEW -->
+            <!-- ================================================= -->
+
+            <section id="dashboard-view"
+                     class="view active-view">
+
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <h1>
+                            Security Overview
+                        </h1>
+
+                        <p>
+                            Real-time security monitoring and threat detection
+                        </p>
+
+                    </div>
+
+
+                    <button
+                            class="refresh-btn"
+                            onclick="refreshAll()">
+
+                        ↻ Refresh
+
+                    </button>
+
+                </div>
+
+
+                <!-- STAT CARDS -->
+
+                <div class="stats-grid">
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span class="stat-label">
+                                TOTAL LOGS
+                            </span>
+
+                            <span class="stat-icon blue">
+                                ◉
+                            </span>
+
+                        </div>
+
+                        <div
+                                class="stat-value"
+                                id="totalLogs">
+                            0
+                        </div>
+
+                        <div class="stat-description">
+                            Events processed
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span class="stat-label">
+                                TOTAL ALERTS
+                            </span>
+
+                            <span class="stat-icon cyan">
+                                ⚠
+                            </span>
+
+                        </div>
+
+                        <div
+                                class="stat-value"
+                                id="totalAlerts">
+                            0
+                        </div>
+
+                        <div class="stat-description">
+                            Security detections
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card critical-card">
+
+                        <div class="stat-top">
+
+                            <span class="stat-label">
+                                OPEN ALERTS
+                            </span>
+
+                            <span class="stat-icon red">
+                                !
+                            </span>
+
+                        </div>
+
+                        <div
+                                class="stat-value critical-value"
+                                id="openAlerts">
+                            0
+                        </div>
+
+                        <div class="stat-description">
+                            Require attention
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span class="stat-label">
+                                HIGH SEVERITY
+                            </span>
+
+                            <span class="stat-icon orange">
+                                ▲
+                            </span>
+
+                        </div>
+
+                        <div
+                                class="stat-value"
+                                id="highSeverityAlerts">
+                            0
+                        </div>
+
+                        <div class="stat-description">
+                            High-risk events
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- CHART + THREAT SUMMARY -->
+                <!-- ================================================= -->
+
+                <div class="dashboard-grid">
+
+
+                    <div class="panel chart-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h2>
+                                    Threat Activity
+                                </h2>
+
+                                <p>
+                                    Alert distribution by severity
+                                </p>
+
+                            </div>
+
+                            <span class="panel-live">
+                                ● LIVE
+                            </span>
+
+                        </div>
+
+
+                        <div class="chart-container">
+
+                            <canvas id="threatChart"></canvas>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h2>
+                                    Detection Summary
+                                </h2>
+
+                                <p>
+                                    Current threat categories
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="detection-list">
+
+
+                            <div class="detection-item">
+
+                                <div class="detection-name">
+
+                                    <span class="detection-dot red"></span>
+
+                                    Brute Force
+
+                                </div>
+
+                                <strong id="bruteForceAlerts">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="detection-item">
+
+                                <div class="detection-name">
+
+                                    <span class="detection-dot orange"></span>
+
+                                    Suspicious IP
+
+                                </div>
+
+                                <strong id="suspiciousIpAlerts">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="detection-item">
+
+                                <div class="detection-name">
+
+                                    <span class="detection-dot yellow"></span>
+
+                                    Port Scan
+
+                                </div>
+
+                                <strong id="portScanAlerts">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="detection-item">
+
+                                <div class="detection-name">
+
+                                    <span class="detection-dot purple"></span>
+
+                                    Unauthorized Access
+
+                                </div>
+
+                                <strong id="unauthorizedAccessAlerts">
+                                    0
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- RECENT ALERTS -->
+                <!-- ================================================= -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2>
+                                Recent Security Alerts
+                            </h2>
+
+                            <p>
+                                Latest events detected by STMS
+                            </p>
+
+                        </div>
+
+
+                        <button
+                                class="view-all-btn"
+                                onclick="showView('alerts')">
+
+                            View All →
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table class="security-table">
+
+                            <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>TYPE</th>
+
+                                <th>SOURCE IP</th>
+
+                                <th>SEVERITY</th>
+
+                                <th>RISK</th>
+
+                                <th>STATUS</th>
+
+                                <th>TIME</th>
+
+                            </tr>
+
+                            </thead>
+
+
+                            <tbody
+                                    id="dashboardAlertsBody">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- EVENTS VIEW -->
+            <!-- ================================================= -->
+
+            <section id="events-view"
+                     class="view">
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <h1>
+                            Event Log
+                        </h1>
+
+                        <p>
+                            Security events collected from monitored systems
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="filter-bar">
+
+                        <div class="filter-field">
+
+                            <label>
+                                SOURCE IP
+                            </label>
+
+                            <input
+                                    id="eventSourceIp"
+                                    type="text"
+                                    placeholder="192.168.x.x">
+
+                        </div>
+
+
+                        <div class="filter-field">
+
+                            <label>
+                                SEVERITY
+                            </label>
+
+                            <select id="eventSeverity">
+
+                                <option value="">
+                                    All
+                                </option>
+
+                                <option value="LOW">
+                                    LOW
+                                </option>
+
+                                <option value="MEDIUM">
+                                    MEDIUM
+                                </option>
+
+                                <option value="HIGH">
+                                    HIGH
+                                </option>
+
+                                <option value="CRITICAL">
+                                    CRITICAL
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <button
+                                class="filter-btn"
+                                onclick="applyEventFilters()">
+
+                            Apply Filter
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table class="security-table">
+
+                            <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>TYPE</th>
+
+                                <th>SOURCE IP</th>
+
+                                <th>SEVERITY</th>
+
+                                <th>RISK</th>
+
+                                <th>STATUS</th>
+
+                                <th>TIMESTAMP</th>
+
+                            </tr>
+
+                            </thead>
+
+
+                            <tbody
+                                    id="eventTableBody">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- ALERTS VIEW -->
+            <!-- ================================================= -->
+
+            <section id="alerts-view"
+                     class="view">
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <h1>
+                            Security Alerts
+                        </h1>
+
+                        <p>
+                            Investigate and resolve detected threats
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+
+                    <div class="filter-bar">
+
+
+                        <div class="filter-field">
+
+                            <label>
+                                SOURCE IP
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="sourceIp"
+                                    placeholder="Enter source IP">
+
+                        </div>
+
+
+                        <div class="filter-field">
+
+                            <label>
+                                SEVERITY
+                            </label>
+
+                            <select id="severity">
+
+                                <option value="">
+                                    All
+                                </option>
+
+                                <option value="LOW">
+                                    LOW
+                                </option>
+
+                                <option value="MEDIUM">
+                                    MEDIUM
+                                </option>
+
+                                <option value="HIGH">
+                                    HIGH
+                                </option>
+
+                                <option value="CRITICAL">
+                                    CRITICAL
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="filter-field">
+
+                            <label>
+                                STATUS
+                            </label>
+
+                            <select id="status">
+
+                                <option value="">
+                                    All
+                                </option>
+
+                                <option value="OPEN">
+                                    OPEN
+                                </option>
+
+                                <option value="RESOLVED">
+                                    RESOLVED
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="filter-field">
+
+                            <label>
+                                ALERT TYPE
+                            </label>
+
+                            <select id="alertType">
+
+                                <option value="">
+                                    All
+                                </option>
+
+                                <option value="BRUTE_FORCE">
+                                    BRUTE FORCE
+                                </option>
+
+                                <option value="SUSPICIOUS_IP">
+                                    SUSPICIOUS IP
+                                </option>
+
+                                <option value="PORT_SCAN">
+                                    PORT SCAN
+                                </option>
+
+                                <option value="UNAUTHORIZED_ACCESS">
+                                    UNAUTHORIZED ACCESS
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <button
+                                class="filter-btn"
+                                onclick="applyFilters()">
+
+                            Search
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table class="security-table">
+
+                            <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>ALERT TYPE</th>
+
+                                <th>SOURCE IP</th>
+
+                                <th>SEVERITY</th>
+
+                                <th>RISK SCORE</th>
+
+                                <th>STATUS</th>
+
+                                <th>TIMESTAMP</th>
+
+                                <th>ACTION</th>
+
+                            </tr>
+
+                            </thead>
+
+
+                            <tbody
+                                    id="alertsTableBody">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div class="pagination">
+
+                        <button
+                                id="previousButton"
+                                onclick="previousPage()">
+
+                            ← Previous
+
+                        </button>
+
+
+                        <span id="pageInfo">
+                            Page 1
+                        </span>
+
+
+                        <button
+                                id="nextButton"
+                                onclick="nextPage()">
+
+                            Next →
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- AI ANALYSIS VIEW -->
+            <!-- ================================================= -->
+
+            <section id="ai-analysis-view"
+                     class="view">
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <h1>
+                            AI Security Analysis
+                        </h1>
+
+                        <p>
+                            Multi-model threat analysis and AI-assisted investigation
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ALERT SUMMARY -->
+                <div class="panel ai-alert-summary">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2>
+                                Alert Intelligence
+                            </h2>
+
+                            <p>
+                                AI analysis for selected security alert
+                            </p>
+
+                        </div>
+
+                        <button
+                                class="filter-btn"
+                                onclick="loadAiAnalysis()">
+
+                            Run AI Analysis
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="ai-summary-grid">
+
+                        <div class="ai-summary-item">
+
+                <span class="ai-label">
+                    ALERT ID
+                </span>
+
+                            <strong id="aiAlertId">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="ai-summary-item">
+
+                <span class="ai-label">
+                    ALERT TYPE
+                </span>
+
+                            <strong id="aiAlertType">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="ai-summary-item">
+
+                <span class="ai-label">
+                    SEVERITY
+                </span>
+
+                            <strong id="aiSeverity">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="ai-summary-item">
+
+                <span class="ai-label">
+                    RISK SCORE
+                </span>
+
+                            <strong id="aiRiskScore">
+                                -
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MODEL RESULTS -->
+                <div class="ai-model-grid">
+
+
+                    <!-- XGBOOST -->
+                    <div class="panel ai-model-card">
+
+                        <div class="ai-model-header">
+
+                            <h3>
+                                XGBoost
+                            </h3>
+
+                            <span id="xgboostStatus"
+                                  class="ai-status">
+                    -
+                </span>
+
+                        </div>
+
+                        <div class="ai-model-content">
+
+                            <div>
+                    <span>
+                        Prediction
+                    </span>
+
+                                <strong id="xgboostPrediction">
+                                    -
+                                </strong>
+                            </div>
+
+                            <div>
+                    <span>
+                        Attack Probability
+                    </span>
+
+                                <strong id="xgboostProbability">
+                                    -
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LIGHTGBM -->
+                    <div class="panel ai-model-card">
+
+                        <div class="ai-model-header">
+
+                            <h3>
+                                LightGBM
+                            </h3>
+
+                            <span id="lightgbmStatus"
+                                  class="ai-status">
+                    -
+                </span>
+
+                        </div>
+
+                        <div class="ai-model-content">
+
+                            <div>
+                    <span>
+                        Prediction
+                    </span>
+
+                                <strong id="lightgbmPrediction">
+                                    -
+                                </strong>
+                            </div>
+
+                            <div>
+                    <span>
+                        Attack Probability
+                    </span>
+
+                                <strong id="lightgbmProbability">
+                                    -
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ISOLATION FOREST -->
+                    <div class="panel ai-model-card">
+
+                        <div class="ai-model-header">
+
+                            <h3>
+                                Isolation Forest
+                            </h3>
+
+                            <span id="isolationStatus"
+                                  class="ai-status">
+                    -
+                </span>
+
+                        </div>
+
+                        <div class="ai-model-content">
+
+                            <div>
+                    <span>
+                        Result
+                    </span>
+
+                                <strong id="isolationPrediction">
+                                    -
+                                </strong>
+                            </div>
+
+                            <div>
+                    <span>
+                        Anomaly Score
+                    </span>
+
+                                <strong id="isolationScore">
+                                    -
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- AUTOENCODER -->
+                    <div class="panel ai-model-card">
+
+                        <div class="ai-model-header">
+
+                            <h3>
+                                Autoencoder
+                            </h3>
+
+                            <span id="autoencoderStatus"
+                                  class="ai-status">
+                    -
+                </span>
+
+                        </div>
+
+                        <div class="ai-model-content">
+
+                            <div>
+                    <span>
+                        Result
+                    </span>
+
+                                <strong id="autoencoderPrediction">
+                                    -
+                                </strong>
+                            </div>
+
+                            <div>
+                    <span>
+                        Reconstruction Error
+                    </span>
+
+                                <strong id="autoencoderError">
+                                    -
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GNN ATTACK CHAIN -->
+                <div class="panel ai-gnn-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2>
+                                GNN Attack Chain
+                            </h2>
+
+                            <p>
+                                Correlated entities and attack-chain detection
+                            </p>
+
+                        </div>
+
+                        <span id="gnnStatus"
+                              class="ai-status">
+                -
+            </span>
+
+                    </div>
+
+
+                    <div class="ai-summary-grid">
+
+                        <div class="ai-summary-item">
+
+                <span class="ai-label">
+                    ATTACK CHAIN
+                </span>
+
+                            <strong id="gnnAttackChain">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="ai-summary-item">
+
+                <span class="ai-label">
+                    NODES
+                </span>
+
+                            <strong id="gnnNodeCount">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="ai-summary-item">
+
+                <span class="ai-label">
+                    EDGES
+                </span>
+
+                            <strong id="gnnEdgeCount">
+                                -
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="ai-table-wrapper">
+
+                        <table class="security-table">
+
+                            <thead>
+
+                            <tr>
+
+                                <th>NODE</th>
+                                <th>TYPE</th>
+                                <th>VALUE</th>
+                                <th>PREDICTION</th>
+                                <th>ATTACK PROBABILITY</th>
+
+                            </tr>
+
+                            </thead>
+
+                            <tbody id="gnnNodesBody">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LLM ANALYSIS -->
+                <div class="panel ai-llm-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2>
+                                LLM Security Analyst
+                            </h2>
+
+                            <p>
+                                Evidence-grounded security investigation
+                            </p>
+
+                        </div>
+
+                        <span id="llmStatus"
+                              class="ai-status">
+                -
+            </span>
+
+                    </div>
+
+
+                    <div class="ai-analysis-sections">
+
+
+                        <div class="ai-analysis-section">
+
+                            <h3>
+                                Summary
+                            </h3>
+
+                            <p id="llmSummary">
+                                -
+                            </p>
+
+                        </div>
+
+
+                        <div class="ai-analysis-section">
+
+                            <h3>
+                                Observed Evidence
+                            </h3>
+
+                            <p id="llmEvidence">
+                                -
+                            </p>
+
+                        </div>
+
+
+                        <div class="ai-analysis-section">
+
+                            <h3>
+                                Supported Inference
+                            </h3>
+
+                            <p id="llmInference">
+                                -
+                            </p>
+
+                        </div>
+
+
+                        <div class="ai-analysis-section">
+
+                            <h3>
+                                Unknown / Not Provided
+                            </h3>
+
+                            <p id="llmUnknown">
+                                -
+                            </p>
+
+                        </div>
+
+
+                        <div class="ai-analysis-section">
+
+                            <h3>
+                                Attack Chain
+                            </h3>
+
+                            <p id="llmAttackChain">
+                                -
+                            </p>
+
+                        </div>
+
+
+                        <div class="ai-analysis-section">
+
+                            <h3>
+                                Risk Assessment
+                            </h3>
+
+                            <p id="llmRiskAssessment">
+                                -
+                            </p>
+
+                        </div>
+
+
+                        <div class="ai-analysis-section">
+
+                            <h3>
+                                Investigation Steps
+                            </h3>
+
+                            <p id="llmInvestigation">
+                                -
+                            </p>
+
+                        </div>
+
+
+                        <div class="ai-analysis-section">
+
+                            <h3>
+                                Confidence
+                            </h3>
+
+                            <p id="llmConfidence">
+                                -
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- ASSETS VIEW -->
+            <!-- ================================================= -->
+
+            <section id="assets-view"
+                     class="view">
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <h1>
+                            Assets
+                        </h1>
+
+                        <p>
+                            Monitored infrastructure and endpoints
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="asset-grid">
+
+
+                    <div class="asset-card">
+
+                        <div class="asset-icon">
+                            WEB
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Web Servers
+                            </h3>
+
+                            <span>
+                                Application infrastructure
+                            </span>
+
+                        </div>
+
+                        <strong>
+                            ACTIVE
+                        </strong>
+
+                    </div>
+
+
+                    <div class="asset-card">
+
+                        <div class="asset-icon">
+                            DB
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Database Servers
+                            </h3>
+
+                            <span>
+                                Critical data systems
+                            </span>
+
+                        </div>
+
+                        <strong>
+                            ACTIVE
+                        </strong>
+
+                    </div>
+
+
+                    <div class="asset-card">
+
+                        <div class="asset-icon">
+                            VM
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Virtual Machines
+                            </h3>
+
+                            <span>
+                                Virtual infrastructure
+                            </span>
+
+                        </div>
+
+                        <strong>
+                            ACTIVE
+                        </strong>
+
+                    </div>
+
+
+                    <div class="asset-card">
+
+                        <div class="asset-icon">
+                            NET
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Network Devices
+                            </h3>
+
+                            <span>
+                                Network monitoring
+                            </span>
+
+                        </div>
+
+                        <strong>
+                            ACTIVE
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- THREAT INTEL VIEW -->
+            <!-- ================================================= -->
+
+            <section id="threats-view"
+                     class="view">
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <h1>
+                            Threat Intelligence
+                        </h1>
+
+                        <p>
+                            Threat indicators and detection intelligence
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="threat-grid">
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h2>
+                                    Detection Engine
+                                </h2>
+
+                                <p>
+                                    Current security detection modules
+                                </p>
+
+                            </div>
+
+                            <span class="engine-status">
+                                ONLINE
+                            </span>
+
+                        </div>
+
+
+                        <div class="engine-list">
+
+                            <div class="engine-item">
+
+                                <span>
+                                    Brute Force Detector
+                                </span>
+
+                                <b>
+                                    ACTIVE
+                                </b>
+
+                            </div>
+
+
+                            <div class="engine-item">
+
+                                <span>
+                                    Suspicious IP Detector
+                                </span>
+
+                                <b>
+                                    ACTIVE
+                                </b>
+
+                            </div>
+
+
+                            <div class="engine-item">
+
+                                <span>
+                                    Port Scan Detector
+                                </span>
+
+                                <b>
+                                    ACTIVE
+                                </b>
+
+                            </div>
+
+
+                            <div class="engine-item">
+
+                                <span>
+                                    Unauthorized Access Detector
+                                </span>
+
+                                <b>
+                                    ACTIVE
+                                </b>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h2>
+                                    Threat Sources
+                                </h2>
+
+                                <p>
+                                    Based on current alert activity
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="threat-stat">
+
+                            <span>
+                                Suspicious IP Alerts
+                            </span>
+
+                            <strong id="threatSuspicious">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="threat-stat">
+
+                            <span>
+                                Brute Force Alerts
+                            </span>
+
+                            <strong id="threatBrute">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="threat-stat">
+
+                            <span>
+                                Port Scan Alerts
+                            </span>
+
+                            <strong id="threatPort">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- USER MANAGEMENT VIEW -->
+            <!-- ADMIN ONLY -->
+            <!-- ================================================= -->
+
+            <section id="users-view"
+                     class="view">
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <h1>
+                            User Management
+                        </h1>
+
+                        <p>
+                            Manage platform users and access roles
+                        </p>
+
+                    </div>
+
+
+                    <button
+                            class="refresh-btn"
+                            onclick="loadUsers()">
+
+                        ↻ Refresh
+
+                    </button>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- USER SUMMARY -->
+                <!-- ================================================= -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span class="stat-label">
+                                TOTAL USERS
+                            </span>
+
+                            <span class="stat-icon blue">
+                                ◉
+                            </span>
+
+                        </div>
+
+
+                        <div
+                                class="stat-value"
+                                id="userCount">
+
+                            0
+
+                        </div>
+
+
+                        <div class="stat-description">
+
+                            Registered platform users
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- USERS TABLE -->
+                <!-- ================================================= -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2>
+                                Platform Users
+                            </h2>
+
+                            <p>
+                                Manage user roles and access permissions
+                            </p>
+
+                        </div>
+
+
+                        <span class="panel-live">
+
+                            ● ADMIN
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table class="security-table">
+
+                            <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>NAME</th>
+
+                                <th>USERNAME</th>
+
+                                <th>EMAIL</th>
+
+                                <th>ROLE</th>
+
+                                <th>CREATED</th>
+
+                                <th>ACTION</th>
+
+                            </tr>
+
+                            </thead>
+
+
+                            <tbody id="usersTableBody">
+
+                            <tr>
+
+                                <td
+                                        colspan="7"
+                                        style="text-align:center;">
+
+                                    Loading users...
+
+                                </td>
+
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+
+            <!-- ================================================= -->
+            <!-- AUDIT LOGS VIEW -->
+            <!-- ADMIN ONLY -->
+            <!-- ================================================= -->
+
+            <section id="audit-view"
+                     class="view">
+
+                <!-- ================================================= -->
+                <!-- PAGE HEADING -->
+                <!-- ================================================= -->
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <h1>
+                            Audit Logs
+                        </h1>
+
+                        <p>
+                            Monitor user activities and security actions
+                        </p>
+
+                    </div>
+
+
+                    <button
+                            class="refresh-btn"
+                            onclick="loadAuditLogs()">
+
+                        ↻ Refresh
+
+                    </button>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- AUDIT SUMMARY -->
+                <!-- ================================================= -->
+
+                <div class="stats-grid">
+
+
+                    <!-- TOTAL ACTIVITIES -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                <span class="stat-label">
+                    TOTAL ACTIVITIES
+                </span>
+
+                            <span class="stat-icon blue">
+                    ◉
+                </span>
+
+                        </div>
+
+
+                        <div
+                                class="stat-value"
+                                id="auditCount">
+
+                            0
+
+                        </div>
+
+
+                        <div class="stat-description">
+
+                            Recorded user activities
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOGINS -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                <span class="stat-label">
+                    LOGINS
+                </span>
+
+                            <span class="stat-icon green">
+                    ✓
+                </span>
+
+                        </div>
+
+
+                        <div
+                                class="stat-value"
+                                id="auditLoginCount">
+
+                            0
+
+                        </div>
+
+
+                        <div class="stat-description">
+
+                            User login activities
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ALERT ACTIONS -->
+
+                    <div class="stat-card critical-card">
+
+                        <div class="stat-top">
+
+                <span class="stat-label">
+                    ALERT ACTIONS
+                </span>
+
+                            <span class="stat-icon red">
+                    !
+                </span>
+
+                        </div>
+
+
+                        <div
+                                class="stat-value critical-value"
+                                id="auditAlertCount">
+
+                            0
+
+                        </div>
+
+
+                        <div class="stat-description">
+
+                            Alert-related activities
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- AUDIT FILTERS -->
+                <!-- ================================================= -->
+
+                <div class="panel">
+
+                    <div class="filter-bar">
+
+
+                        <!-- USERNAME -->
+
+                        <div class="filter-field">
+
+                            <label>
+                                USERNAME
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="auditUsernameFilter"
+                                    placeholder="Enter username">
+
+                        </div>
+
+
+                        <!-- ACTION -->
+
+                        <div class="filter-field">
+
+                            <label>
+                                ACTION
+                            </label>
+
+                            <select id="auditActionFilter">
+
+                                <option value="">
+                                    All Actions
+                                </option>
+
+                                <option value="LOGIN">
+                                    LOGIN
+                                </option>
+
+                                <option value="LOGOUT">
+                                    LOGOUT
+                                </option>
+
+                                <option value="ROLE_CHANGED">
+                                    ROLE CHANGED
+                                </option>
+
+                                <option value="ALERT_RESOLVED">
+                                    ALERT RESOLVED
+                                </option>
+
+                                <option value="CODE_INTEGRITY_VERIFIED">
+                                    INTEGRITY VERIFIED
+                                </option>
+
+                                <option value="CODE_INTEGRITY_MODIFIED">
+                                    INTEGRITY MODIFIED
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- ALERT ID -->
+
+                        <div class="filter-field">
+
+                            <label>
+                                ALERT ID
+                            </label>
+
+                            <input
+                                    type="number"
+                                    id="auditAlertIdFilter"
+                                    placeholder="Enter alert ID">
+
+                        </div>
+
+
+                        <!-- SEARCH -->
+
+                        <button
+                                class="filter-btn"
+                                onclick="filterAuditLogs()">
+
+                            Search
+
+                        </button>
+
+
+                        <!-- RESET -->
+
+                        <button
+                                class="refresh-btn"
+                                onclick="resetAuditFilters()">
+
+                            ↻ Reset
+
+                        </button>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- AUDIT TABLE -->
+                <!-- ================================================= -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2>
+                                Security Activity
+                            </h2>
+
+                            <p>
+                                Administrative and security-related activities
+                            </p>
+
+                        </div>
+
+
+                        <span class="panel-live">
+                ● LIVE
+            </span>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table class="security-table">
+
+                            <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>TIME</th>
+
+                                <th>USERNAME</th>
+
+                                <th>ALERT ID</th>
+
+                                <th>DESCRIPTION</th>
+
+                                <th>ACTION</th>
+
+                            </tr>
+
+                            </thead>
+
+
+                            <tbody id="auditTableBody">
+
+                            <tr>
+
+                                <td
+                                        colspan="7"
+                                        style="text-align:center;">
+
+                                    Loading audit logs...
+
+                                </td>
+
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- PAGINATION -->
+                    <!-- ================================================= -->
+
+                    <div class="pagination">
+
+                        <button
+                                id="auditPreviousButton"
+                                onclick="previousAuditPage()">
+
+                            ← Previous
+
+                        </button>
+
+
+                        <span id="auditPageInfo">
+
+                Page 1
+
+            </span>
+
+
+                        <button
+                                id="auditNextButton"
+                                onclick="nextAuditPage()">
+
+                            Next →
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- AUDIT DETAILS MODAL -->
+                <!-- ================================================= -->
+
+                <div
+                        id="auditDetailsModal"
+                        class="audit-modal">
+
+
+                    <div class="audit-modal-content">
+
+
+                        <!-- MODAL HEADER -->
+
+                        <div class="audit-modal-header">
+
+                            <div>
+
+                                <h2>
+                                    Audit Log Details
+                                </h2>
+
+                                <p>
+                                    Detailed activity information
+                                </p>
+
+                            </div>
+
+
+                            <button
+                                    class="audit-modal-close"
+                                    onclick="closeAuditDetails()">
+
+                                ×
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- MODAL DETAILS -->
+
+                        <div class="audit-details-grid">
+
+
+                            <!-- ID -->
+
+                            <div class="audit-detail-item">
+
+                    <span>
+                        ID
+                    </span>
+
+                                <strong id="auditDetailId">
+                                    -
+                                </strong>
+
+                            </div>
+
+
+                            <!-- USERNAME -->
+
+                            <div class="audit-detail-item">
+
+                    <span>
+                        USERNAME
+                    </span>
+
+                                <strong id="auditDetailUsername">
+                                    -
+                                </strong>
+
+                            </div>
+
+
+                            <!-- ACTION -->
+
+                            <div class="audit-detail-item">
+
+                    <span>
+                        ACTION
+                    </span>
+
+                                <strong id="auditDetailAction">
+                                    -
+                                </strong>
+
+                            </div>
+
+
+                            <!-- ALERT ID -->
+
+                            <div class="audit-detail-item">
+
+                    <span>
+                        ALERT ID
+                    </span>
+
+                                <strong id="auditDetailAlertId">
+                                    -
+                                </strong>
+
+                            </div>
+
+
+                            <!-- TIME -->
+
+                            <div class="audit-detail-item">
+
+                    <span>
+                        TIME
+                    </span>
+
+                                <strong id="auditDetailTime">
+                                    -
+                                </strong>
+
+                            </div>
+
+
+                            <!-- DESCRIPTION -->
+
+                            <div class="audit-detail-item audit-detail-description">
+
+                    <span>
+                        DESCRIPTION
+                    </span>
+
+                                <p id="auditDetailDescription">
+                                    -
+                                </p>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ================================================= -->
+            <!-- CODE COMPARE VIEW -->
+            <!-- ================================================= -->
+
+
+            <section id="code-compare-view"
+                     class="view">
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <h1>
+                            Code Compare
+                        </h1>
+
+                        <p>
+                            Compare suspicious code associated with security alerts
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- SELECTED ALERT INFORMATION -->
+                <!-- ================================================= -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2>
+                                Selected Alert
+                            </h2>
+
+                            <p>
+                                Alert information for investigation
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="audit-details-grid">
+
+                        <div class="audit-detail-item">
+
+                <span>
+                    ALERT ID
+                </span>
+
+                            <strong id="compareAlertId">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="audit-detail-item">
+
+                <span>
+                    ALERT TYPE
+                </span>
+
+                            <strong id="compareAlertType">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="audit-detail-item">
+
+                <span>
+                    SOURCE IP
+                </span>
+
+                            <strong id="compareSourceIp">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="audit-detail-item">
+
+                <span>
+                    SEVERITY
+                </span>
+
+                            <strong id="compareSeverity">
+                                -
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- CODE EVIDENCE -->
+                <!-- ================================================= -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2>
+                                Code Evidence
+                            </h2>
+
+                            <p>
+                                Security evidence associated with this alert
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="audit-details-grid">
+
+                        <div class="audit-detail-item">
+
+                <span>
+                    FILE PATH
+                </span>
+
+                            <strong id="compareFilePath">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="audit-detail-item">
+
+                <span>
+                    LANGUAGE
+                </span>
+
+                            <strong id="compareLanguage">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="audit-detail-item">
+
+                <span>
+                    EVIDENCE SOURCE
+                </span>
+
+                            <strong id="compareEvidenceSource">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="audit-detail-item">
+
+                <span>
+                    HASH BEFORE
+                </span>
+
+                            <strong id="compareHashBefore">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="audit-detail-item">
+
+                <span>
+                    HASH AFTER
+                </span>
+
+                            <strong id="compareHashAfter">
+                                -
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="audit-detail-item">
+
+    <span>
+        INTEGRITY STATUS
+    </span>
+
+                    <strong id="compareIntegrityStatus">
+                        -
+                    </strong>
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- INVESTIGATION SUMMARY -->
+                <!-- ================================================= -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2>
+                                Investigation Summary
+                            </h2>
+
+                            <p>
+                                Security analysis of the selected alert
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="audit-details-grid">
+
+                        <div class="audit-detail-item">
+
+            <span>
+                DETECTION TYPE
+            </span>
+
+                            <strong id="investigationDetectionType">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="audit-detail-item">
+
+            <span>
+                RISK LEVEL
+            </span>
+
+                            <strong id="investigationRiskLevel">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="audit-detail-item">
+
+            <span>
+                EVIDENCE STATUS
+            </span>
+
+                            <strong id="investigationEvidenceStatus">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="audit-detail-item">
+
+            <span>
+                FILE
+            </span>
+
+                            <strong id="investigationFile">
+                                -
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ANALYST NOTE -->
+
+                    <div class="investigation-note">
+
+                        <div class="investigation-note-title">
+                            ANALYST NOTE
+                        </div>
+
+
+                        <p id="investigationAnalystNote">
+                            No investigation summary available.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- CODE COMPARISON -->
+                <!-- ================================================= -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2>
+                                Code Comparison
+                            </h2>
+
+                            <p>
+                                Original code vs suspicious code
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DIFF SUMMARY -->
+
+                    <div class="code-diff-summary">
+
+                        <div class="diff-stat added">
+
+                            <span>+</span>
+
+                            <strong id="addedLinesCount">
+                                0
+                            </strong>
+
+                            <small>
+                                ADDED
+                            </small>
+
+                        </div>
+
+
+                        <div class="diff-stat removed">
+
+                            <span>-</span>
+
+                            <strong id="removedLinesCount">
+                                0
+                            </strong>
+
+                            <small>
+                                REMOVED
+                            </small>
+
+                        </div>
+
+
+                        <div class="diff-stat modified">
+
+                            <span>~</span>
+
+                            <strong id="modifiedLinesCount">
+                                0
+                            </strong>
+
+                            <small>
+                                MODIFIED
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CODE PANELS -->
+
+                    <div class="code-compare-container">
+
+                        <div class="code-panel">
+
+                            <div class="code-panel-header">
+                                Original Code
+                            </div>
+
+                            <div id="originalCode"
+                                 class="code-content">
+                            </div>
+
+                        </div>
+
+
+                        <div class="code-panel">
+
+                            <div class="code-panel-header">
+                                Suspicious Code
+                            </div>
+
+                            <div id="suspiciousCode"
+                                 class="code-content">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================================================= -->
+            <!-- REPORTS VIEW -->
+            <!-- ================================================= -->
+
+            <section id="reports-view"
+                     class="view">
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <h1>
+                            Reports
+                        </h1>
+
+                        <p>
+                            Security monitoring reports and system statistics
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="report-grid">
+
+
+                    <div class="report-card">
+
+                        <span class="report-number"
+                              id="reportLogs">
+
+                            0
+
+                        </span>
+
+                        <span>
+                            Total Logs
+                        </span>
+
+                    </div>
+
+
+                    <div class="report-card">
+
+                        <span class="report-number"
+                              id="reportAlerts">
+
+                            0
+
+                        </span>
+
+                        <span>
+                            Total Alerts
+                        </span>
+
+                    </div>
+
+
+                    <div class="report-card">
+
+                        <span class="report-number"
+                              id="reportResolved">
+
+                            0
+
+                        </span>
+
+                        <span>
+                            Resolved Alerts
+                        </span>
+
+                    </div>
+
+
+                    <div class="report-card">
+
+                        <span class="report-number"
+                              id="reportOpen">
+
+                            0
+
+                        </span>
+
+                        <span>
+                            Open Alerts
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ============================================================= -->
+<!-- ALERT DETAIL MODAL -->
+<!-- ============================================================= -->
+
+<div id="alertModal"
+     class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>
+                Alert Details
+            </h2>
+
+
+            <button
+                    onclick="closeModal()"
+                    class="modal-close">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div id="modalBody"
+             class="modal-body">
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="/script.js"></script>
+
+</body>
+
+</html>
